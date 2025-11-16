@@ -1,0 +1,560 @@
+/* =====================================================
+   FakianiOctavio_2ie — Estilos simples, comentados
+   ===================================================== */
+
+/* Paleta y tipografías base */
+:root {
+  --bg: #0f1226;
+  --card: #181b34;
+  --card-2: #1f2342;
+  --text: #e7e9ff;
+  --muted: #aab1ff;
+  --accent: #6d81ff;
+  --accent-2: #3de0ff;
+  --ok: #4cd97b;
+  --warn: #ffcc66;
+  --danger: #ff6b6b;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1200px 800px at 10% 10%, rgba(109,129,255,.15), transparent 60%),
+              radial-gradient(1200px 800px at 90% 0%, rgba(61,224,255,.10), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+}
+
+/* Encabezado del sitio */
+.site-header {
+  padding: 24px 16px;
+  text-align: center;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 36px);
+}
+.brand { color: var(--accent-2); }
+.subtitle { color: var(--muted); margin: 6px 0 0; }
+
+/* Contenedor principal con ancho limitado */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Barra de búsqueda (flex) */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.search-bar input {
+  flex: 1;
+  max-width: 360px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+.search-bar button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0a0d1f;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.search-bar button:hover { transform: translateY(-1px); }
+
+.section-title { margin: 20px 4px 10px; font-size: 18px; color: var(--muted); }
+
+/* Grid responsivo para tarjetas (CSS Grid) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* Tarjetas de Pokémon */
+.card, .result-card {
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover, .result-card:hover { transform: translateY(-2px) scale(1.01); }
+
+.poke-img-wrap {
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.02);
+  border-radius: 12px;
+  aspect-ratio: 1/1;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.poke-img {
+  max-width: 90%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.35));
+  transform: translateZ(0);
+}
+.poke-name { font-weight: 700; margin: 6px 0 4px; }
+.poke-types {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.type-badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+}
+
+/* Resultado de búsqueda individual */
+.result { margin-bottom: 22px; }
+.result-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.result-actions { margin-top: 6px; }
+.result-actions a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+.result-actions a:hover { text-decoration: underline; }
+
+/* Página de detalles */
+.details-container {
+  min-height: 400px;
+}
+
+.details-card {
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* Cabecera de detalles con imagen y datos principales */
+.details-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(255,255,255,.08);
+}
+
+@media (max-width: 600px) {
+  .details-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.details-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details-title {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.poke-id {
+  font-size: 0.6em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.base-exp {
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(109,129,255,.1);
+  border-radius: 8px;
+  border: 1px solid rgba(109,129,255,.2);
+  display: inline-block;
+  width: fit-content;
+}
+
+.base-exp .label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.base-exp .value {
+  color: var(--accent-2);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* Bloques de información */
+.details-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(255,255,255,.12);
+}
+
+.block-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--accent-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.block-subtitle {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Grid de datos físicos */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.data-item {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.data-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.data-label {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-value {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Contenedor de estadísticas */
+.stats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Barras de stats mejoradas */
+.stat {
+  display: grid;
+  grid-template-columns: 140px 1fr 50px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.stat-name {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.stat-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.2);
+}
+
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  transition: width .6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 999px;
+}
+
+/* Colores según valor de estadística */
+.stat-high {
+  background: linear-gradient(90deg, var(--ok), #2ecc71);
+}
+
+.stat-normal {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.stat-low {
+  background: linear-gradient(90deg, var(--warn), var(--danger));
+}
+
+.stat-value {
+  text-align: right;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Grid de relaciones de tipo (fortalezas/debilidades) */
+.type-relations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.relation-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.relation-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+/* Estilos específicos para tipos de relación */
+.relation-card.offensive {
+  border-left: 3px solid var(--warn);
+}
+
+.relation-card.defensive {
+  border-left: 3px solid var(--accent);
+}
+
+.relation-card.weak {
+  background: rgba(255,107,107,.05);
+  border-color: rgba(255,107,107,.2);
+}
+
+.relation-card.strong {
+  background: rgba(76,217,123,.05);
+  border-color: rgba(76,217,123,.2);
+}
+
+.relation-card.immune {
+  background: rgba(109,129,255,.05);
+  border-color: rgba(109,129,255,.2);
+}
+
+.relation-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.relation-card h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.relation-card p {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+  min-height: 24px;
+}
+
+/* Mensajes informativos y de error */
+.info-message,
+.error-message {
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.info-message {
+  background: rgba(109,129,255,.1);
+  border: 1px solid rgba(109,129,255,.2);
+  color: var(--accent-2);
+}
+
+.error-message {
+  background: rgba(255,107,107,.1);
+  border: 1px solid rgba(255,107,107,.2);
+  color: var(--danger);
+}
+
+.error-message h2 {
+  margin: 0 0 12px;
+  color: var(--danger);
+}
+
+.error-message a {
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.error-message a:hover {
+  text-decoration: underline;
+}
+
+/* Badges de tipo con colores específicos */
+.type-badge {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+// ayuda de ia para definir colores de pokemon utilizando linear gradient para pintar degradados lineales como si fueran imágenes de fondo
+/* Colores por tipo de Pokémon */
+.type-fire { background: linear-gradient(135deg, #f08030, #ff6347); }
+.type-water { background: linear-gradient(135deg, #6890f0, #4682b4); }
+.type-grass { background: linear-gradient(135deg, #78c850, #228b22); }
+.type-electric { background: linear-gradient(135deg, #f8d030, #ffd700); color: #333; }
+.type-psychic { background: linear-gradient(135deg, #f85888, #ff1493); }
+.type-ice { background: linear-gradient(135deg, #98d8d8, #87ceeb); color: #333; }
+.type-dragon { background: linear-gradient(135deg, #7038f8, #4b0082); }
+.type-dark { background: linear-gradient(135deg, #705848, #654321); }
+.type-fairy { background: linear-gradient(135deg, #ee99ac, #ffb6c1); color: #333; }
+.type-normal { background: linear-gradient(135deg, #a8a878, #999); }
+.type-fighting { background: linear-gradient(135deg, #c03028, #8b0000); }
+.type-flying { background: linear-gradient(135deg, #a890f0, #6495ed); }
+.type-poison { background: linear-gradient(135deg, #a040a0, #800080); }
+.type-ground { background: linear-gradient(135deg, #e0c068, #daa520); }
+.type-rock { background: linear-gradient(135deg, #b8a038, #8b7355); }
+.type-bug { background: linear-gradient(135deg, #a8b820, #6b8e23); }
+.type-ghost { background: linear-gradient(135deg, #705898, #483d8b); }
+.type-steel { background: linear-gradient(135deg, #b8b8d0, #a9a9a9); }
+
+/* Bloques antiguos (compatibilidad) */
+.block {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255,255,255,.12);
+}
+.block h3 { margin: 0 0 6px; font-size: 16px; color: var(--muted); }
+
+/* Lista simple */
+ul.clean {
+  margin: 6px 0;
+  padding-left: 18px;
+  list-style: none;
+}
+
+ul.clean li {
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+ul.clean li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent-2);
+}
+
+/* Barras de stats (compatibilidad con versión anterior) */
+.stat {
+  display: grid;
+  grid-template-columns: 120px 1fr 40px;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+.stat-name { color: var(--muted); }
+.stat-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  overflow: hidden;
+}
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  width: 0%;
+  transition: width .5s ease;
+}
+
+/* Footer del sitio */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  margin-top: 40px;
+}
+
+.site-footer a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.back-link {
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+/* Animaciones suaves (mejor nota) */
+.fade-in { animation: fadeIn .35s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Loader simple */
+.loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255,255,255,.15);
+  border-top-color: var(--accent-2);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+  margin: 12px auto;
+}
+@keyframes spin { to { transform: rotate(1turn); } }

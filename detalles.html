@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica del documento -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Información detallada del Pokémon seleccionado" />
+  
+  <!-- Título de la página -->
+  <title>Detalles del Pokémon — Fakiani Octavio</title>
+  
+  <!-- Hoja de estilos personalizada -->
+  <link rel="stylesheet" href="estilos/style.css" />
+</head>
+<body>
+  <!-- Cabecera de la página con navegación -->
+  <header class="site-header">
+    <a class="back-link" href="index.html" aria-label="Volver a la página principal">← Volver</a>
+    <h1>Detalles del Pokémon</h1>
+  </header>
+
+  <!-- Contenido principal: aquí se cargará dinámicamente toda la información del Pokémon -->
+  <main class="container">
+    <!-- 
+      Sección que contendrá:
+      - Imagen oficial del Pokémon
+      - Nombre, número y tipos
+      - Estadísticas (peso, altura, habilidades, experiencia base)
+      - Estadísticas de combate (HP, Ataque, Defensa, etc.)
+      - Fortalezas y debilidades según su tipo
+    -->
+    <section id="details" class="details-container" aria-live="polite"></section>
+  </main>
+
+  <!-- Pie de página con información de la fuente de datos -->
+  <footer class="site-footer">
+    <small>Datos en tiempo real desde <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a></small>
+  </footer>
+
+  <!-- Script principal con toda la lógica de la aplicación -->
+  <script src="estilos/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex — Fakiani Octavio</title>
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="estilos/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Pokédex <span class="brand">Fakiani Octavio</span></h1>
+    <p class="subtitle">Busca Pokémon por nombre o ID y mira sus datos.</p>
+
+    <!-- Barra de búsqueda: simple y accesible -->
+    <form id="searchForm" class="search-bar" autocomplete="off">
+      <input id="searchInput" type="text" placeholder="Ej: pikachu o 25" aria-label="Buscar Pokémon" />
+      <button id="searchBtn" type="submit">Buscar</button>
+    </form>
+  </header>
+
+  <main class="container">
+    <!-- Resultado de búsqueda puntual -->
+    <section id="resultSection" class="result"></section>
+
+    <!-- Grid inicial (uso de CSS Grid para mejor nota) -->
+    <h2 class="section-title">Explorar (primeros 12)</h2>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    
+  </footer>
+
+  <!-- JS dentro de la carpeta "estilos" como pide la consigna -->
+  <script src="estilos/script.js"></script>
+</body>
+</html>
